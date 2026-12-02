@@ -19,9 +19,9 @@ You can use it in two ways:
 This project includes a runnable example support-agent — no additional setup required beyond credentials.
 
 ```sh
-pip install -r requirements.txt
-python create_db_and_data.py
-kedro run --params user_id=<id>
+uv sync
+uv run python create_db_and_data.py
+uv run kedro run --params user_id=<id>
 ```
 
 This will launch an interactive agent workflow: Intent Agent → Retrieval → Response Agent → Final output to user
@@ -129,11 +129,10 @@ Only **one** observability provider (`Langfuse` or `Opik`) should be active per 
 
 ## Getting Started
 
-To create a project based on this starter, ensure you have installed Kedro into a virtual environment. Then use the following command:
+To create a project based on this starter, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run:
 
 ```sh
-pip install kedro
-kedro new --starter=support-agent-langgraph
+uvx kedro new --starter=support-agent-langgraph
 ```
 
 After the project is created, navigate to the newly created project directory:
@@ -145,7 +144,7 @@ cd <my-project-name>  # change directory
 Install the required dependencies:
 
 ```sh
-pip install -r requirements.txt
+uv sync
 ```
 
 Create `conf/local/credentials.yml` and configure credentials:
@@ -174,7 +173,7 @@ opik_credentials:
 Initialize demo data:
 
 ```sh
-python create_db_and_data.py
+uv run python create_db_and_data.py
 ```
 
 The above script creates:
@@ -186,7 +185,7 @@ The above script creates:
 Start a conversation for a user:
 
 ```sh
-kedro run --params user_id=3
+uv run kedro run --params user_id=3
 ```
 
 ## Conversation Example

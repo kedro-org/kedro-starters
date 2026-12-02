@@ -6,11 +6,10 @@ This is a variation of the [spaceflights tutorial project](https://docs.kedro.or
 
 The code in this repository demonstrates best practice when working with Kedro and PySpark. It contains a Kedro starter template with some initial configuration and two example pipelines, and originates from the [Kedro documentation about how to work with PySpark](https://docs.kedro.org/en/stable/integrations/pyspark_integration.html).
 
-To create a project based on this starter, [ensure you have installed Kedro into a virtual environment](https://docs.kedro.org/en/stable/get_started/install.html). Then use the following command:
+To create a project based on this starter, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run:
 
 ```bash
-pip install kedro
-kedro new --starter=spaceflights-pyspark
+uvx kedro new --starter=spaceflights-pyspark
 ```
 
 After the project is created, navigate to the newly created project directory:
@@ -22,18 +21,18 @@ cd <my-project-name>  # change directory
 Install the required dependencies:
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 Now you can run the project:
 
 ```bash
-kedro run
+uv run kedro run
 ```
 
 To visualise the default pipeline, run:
 ```bash
-kedro viz run
+uv run kedro viz run
 ```
 
 This will open the default browser and display the following pipeline visualisation:
