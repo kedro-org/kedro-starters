@@ -117,7 +117,7 @@ def check_created_project_structure_from_tools(context, tools):
         return (context.root_project_dir / name).exists()
 
     # Base checks for any project
-    for path in ["README.md", "src", "pyproject.toml", "requirements.txt"]:
+    for path in ["README.md", "src", "pyproject.toml"]:
         assert is_created(path), f"{path} does not exist"
 
     tools_list = (
@@ -142,9 +142,8 @@ def check_created_project_structure_from_tools(context, tools):
 
 @given("I have installed the Kedro project's dependencies")
 def install_project_dependencies(context):
-    reqs_path = "requirements.txt"
     res = subprocess.run(
-        [*context.pip_install, "-r", reqs_path, "-U"], cwd=context.root_project_dir
+        [*context.pip_install, "-e", ".", "-U"], cwd=context.root_project_dir
     )
     assert res.returncode == OK_EXIT_CODE
 

@@ -10,11 +10,10 @@ Take a look at the [Kedro documentation](https://docs.kedro.org) to get started.
 
 ## Getting Started
 
-To create a project based on this starter, ensure you have installed Kedro into a virtual environment. Then use the following command:
+To create a project based on this starter, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run:
 
 ```sh
-pip install kedro
-kedro new --starter=databricks-iris
+uvx kedro new --starter=databricks-iris
 ```
 
 After the project is created, navigate to the newly created project directory:
@@ -26,13 +25,13 @@ cd <my-project-name>  # change directory
 Install the required dependencies:
 
 ```sh
-pip install -r requirements.txt
+uv sync
 ```
 
 Now you can run the project:
 
 ```sh
-kedro run
+uv run kedro run
 ```
 
 ## Rules and guidelines
@@ -46,12 +45,20 @@ In order to get the best out of the template:
 
 ## How to install dependencies
 
-Declare any dependencies in `requirements.txt` for `pip` installation.
+Project dependencies are declared in the `[project].dependencies` section of `pyproject.toml`.
 
-To install them, run:
+To create a virtual environment and install them with [uv](https://docs.astral.sh/uv/), run:
 
+```sh
+uv sync
 ```
-pip install -r requirements.txt
+
+To add a new dependency, run `uv add <package>`.
+
+If you prefer `pip`, create and activate a virtual environment, then install the project with:
+
+```sh
+pip install -e .
 ```
 
 ## How to run your Kedro pipeline
@@ -59,7 +66,7 @@ pip install -r requirements.txt
 You can run your Kedro project with:
 
 ```
-kedro run
+uv run kedro run
 ```
 
 ## How to test your Kedro project
@@ -67,14 +74,14 @@ kedro run
 Have a look at the file `tests/test_run.py` for instructions on how to write your tests. You can run your tests as follows:
 
 ```
-pytest
+uv run pytest
 ```
 
 You can configure the coverage threshold in your project's `pyproject.toml` file under the `[tool.coverage.report]` section.
 
 ## Project dependencies
 
-To see and update the dependency requirements for your project use `requirements.txt`. You can install the project requirements with `pip install -r requirements.txt`.
+To see and update the dependency requirements for your project, edit the `dependencies` list in `pyproject.toml`, or use `uv add <package>` / `uv remove <package>`. `uv sync` creates a `uv.lock` file on first use; commit it so that environments are reproducible.
 
 [Further information about project dependencies](https://docs.kedro.org/en/stable/kedro_project_setup/dependencies.html#project-specific-dependencies)
 
@@ -82,39 +89,27 @@ To see and update the dependency requirements for your project use `requirements
 
 > Note: Using `kedro jupyter` or `kedro ipython` to run your notebook provides these variables in scope: `catalog`, `context`, `pipelines` and `session`.
 >
-> Jupyter, JupyterLab, and IPython are already included in the project requirements by default, so once you have run `pip install -r requirements.txt` you will not need to take any extra steps before you use them.
+> Jupyter, JupyterLab, and IPython are already included in the project requirements by default, so once you have run `uv sync` you will not need to take any extra steps before you use them.
 
 ### Jupyter
-To use Jupyter notebooks in your Kedro project, you need to install Jupyter:
+To start a local Jupyter notebook server:
 
 ```
-pip install jupyter
-```
-
-After installing Jupyter, you can start a local notebook server:
-
-```
-kedro jupyter notebook
+uv run kedro jupyter notebook
 ```
 
 ### JupyterLab
-To use JupyterLab, you need to install it:
+To start JupyterLab:
 
 ```
-pip install jupyterlab
-```
-
-You can also start JupyterLab:
-
-```
-kedro jupyter lab
+uv run kedro jupyter lab
 ```
 
 ### IPython
 And if you want to run an IPython session:
 
 ```
-kedro ipython
+uv run kedro ipython
 ```
 
 ### How to ignore notebook output cells in `git`

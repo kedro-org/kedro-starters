@@ -27,12 +27,20 @@ In order to get the best out of the template:
 
 ## How to install dependencies
 
-Declare any dependencies in `requirements.txt` for `pip` installation.
+Project dependencies are declared in the `[project].dependencies` section of `pyproject.toml`.
 
-To install them, run:
+To create a virtual environment and install them with [uv](https://docs.astral.sh/uv/), run:
 
 ```sh
-pip install -r requirements.txt
+uv sync
+```
+
+To add a new dependency, run `uv add <package>`.
+
+If you prefer `pip`, create and activate a virtual environment, then install the project with:
+
+```sh
+pip install -e .
 ```
 
 ## How to initialize demo data:
@@ -40,7 +48,7 @@ pip install -r requirements.txt
 Run the following script to create a SQLite DB with example users, synthetic claims and knowledge base entries:
 
 ```sh
-python create_db_and_data.py
+uv run python create_db_and_data.py
 ```
 
 ## How to run your Kedro pipeline
@@ -48,7 +56,7 @@ python create_db_and_data.py
 You can run your Kedro project with:
 
 ```sh
-kedro run
+uv run kedro run
 ```
 
 ## How to test your Kedro project
@@ -56,7 +64,7 @@ kedro run
 Have a look at the file `tests/test_run.py` for instructions on how to write your tests. You can run your tests as follows:
 
 ```sh
-pytest
+uv run pytest
 ```
 
 You can configure the coverage threshold in your project's `pyproject.toml` file under the `[tool.coverage.report]` section.
@@ -65,34 +73,22 @@ You can configure the coverage threshold in your project's `pyproject.toml` file
 
 > Note: Using `kedro jupyter` or `kedro ipython` to run your notebook provides these variables in scope: `catalog`, `context`, `pipelines` and `session`.
 >
-> Jupyter, JupyterLab, and IPython are already included in the project requirements by default, so once you have run `pip install -r requirements.txt` you will not need to take any extra steps before you use them.
+> Jupyter, JupyterLab, and IPython are already included in the project requirements by default, so once you have run `uv sync` you will not need to take any extra steps before you use them.
 
 ### Jupyter
 
-To use Jupyter notebooks in your Kedro project, you need to install Jupyter:
+To start a local Jupyter notebook server:
 
 ```sh
-pip install jupyter
-```
-
-After installing Jupyter, you can start a local notebook server:
-
-```sh
-kedro jupyter notebook
+uv run kedro jupyter notebook
 ```
 
 ### JupyterLab
 
-To use JupyterLab, you need to install it:
+To start JupyterLab:
 
 ```sh
-pip install jupyterlab
-```
-
-You can also start JupyterLab:
-
-```sh
-kedro jupyter lab
+uv run kedro jupyter lab
 ```
 
 ### IPython
@@ -100,7 +96,7 @@ kedro jupyter lab
 And if you want to run an IPython session:
 
 ```sh
-kedro ipython
+uv run kedro ipython
 ```
 
 ### How to ignore notebook output cells in `git`
